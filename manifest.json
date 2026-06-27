@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Grafana QuickView Pro",
+  "version": "1.0.0",
+  "description": "Mini dashboard y alertas de Grafana en tu barra de herramientas.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "rules-cors",
+      "enabled": true,
+      "path": "rules.json"
+    }]
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

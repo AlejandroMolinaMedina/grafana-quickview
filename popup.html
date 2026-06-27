@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg-dark: #111217;
+      --bg-panel: #181b1f;
+      --text-main: #c7d2d6;
+      --accent: #ff7300;
+      --danger: #ff4a4a;
+      --border: #2c323a;
+    }
+    body {
+      width: 380px;
+      margin: 0;
+      padding: 15px;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    h3 { margin-top: 0; color: #fff; font-weight: 500; border-bottom: 1px solid var(--border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .card { background: var(--bg-panel); border: 1px solid var(--border); padding: 12px; border-radius: 6px; margin-bottom: 12px; position: relative; }
+    .input-group { margin-bottom: 10px; }
+    label { display: block; font-size: 11px; text-transform: uppercase; color: #7b838b; margin-bottom: 4px; }
+    input, textarea, select { width: 100%; box-sizing: border-box; background: #0b0c0e; border: 1px solid var(--border); padding: 8px; color: #fff; border-radius: 4px; font-family: inherit; }
+    textarea { resize: vertical; height: 50px; }
+    button { background: var(--accent); color: #000; font-weight: bold; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    .btn-block { width: 100%; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-secondary { background: #2c323a; color: #fff; }
+    .hidden { display: none; }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .dash-title { font-weight: bold; color: #fff; font-size: 14px; }
+    .delete-icon { color: var(--danger); cursor: pointer; font-size: 12px; background: none; border: none; padding: 2px 6px; }
+    .footer { text-align: center; font-size: 11px; color: #4e555d; margin-top: 15px; display: flex; justify-content: space-between; }
+    .footer span { cursor: pointer; }
+    .footer span:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div id="view-config" class="hidden">
+    <h3>⚙️ Configuración de Entornos</h3>
+    <div class="card">
+      <div id="environments-list" style="margin-bottom: 15px;"></div>
+      <div class="input-group">
+        <label>Nombre del Entorno</label>
+        <input type="text" id="env-name" placeholder="Ej. Producción">
+      </div>
+      <div class="input-group">
+        <label>URL de Grafana</label>
+        <input type="text" id="env-url" placeholder="https://grafana.tuempresa.com">
+      </div>
+      <div class="input-group">
+        <label>Service Account Token</label>
+        <input type="password" id="env-token" placeholder="glsa_...">
+      </div>
+      <button id="btn-save-env" class="btn-block">Agregar Entorno</button>
+    </div>
+    <button id="btn-back-config" class="btn-secondary btn-block">Volver</button>
+  </div>
+
+  <div id="view-dashboards" class="hidden">
+    <h3>
+      <span>📊 Mis Mini Dashboards</span>
+      <button id="btn-go-add" style="padding: 4px 8px; font-size: 12px;">+ Nuevo</button>
+    </h3>
+    
+    <div id="dashboards-container"></div>
+  </div>
+
+  <div id="view-add-query" class="hidden">
+    <h3>✨ Nuevo Mini Dashboard</h3>
+    <div class="card">
+      <div class="input-group">
+        <label>Entorno</label>
+        <select id="query-env"></select>
+      </div>
+      <div class="input-group">
+        <label>Nombre del Panel</label>
+        <input type="text" id="query-name" placeholder="Ej. Uso de CPU Producción">
+      </div>
+      <div class="input-group">
+        <label>Data Source (Prometheus)</label>
+        <select id="query-ds">
+          <option value="">Selecciona un entorno primero...</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Query (PromQL / Métrica)</label>
+        <textarea id="query-string" placeholder="avg by (instance) (rate(node_cpu_seconds_total...))"></textarea>
+      </div>
+      <div class="input-group">
+        <label>Tipo de Visualización</label>
+        <select id="query-type">
+          <option value="timeseries">Time Series</option>
+          <option value="stat">Stat (Valor único)</option>
+          <option value="gauge">Gauge (Medidor)</option>
+        </select>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button id="btn-save-query" style="flex: 1;">Guardar Panel</button>
+        <button id="btn-cancel-query" class="btn-secondary" style="flex: 1;">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Grafana QuickView v2.0</span>
+    <span id="btn-global-settings">⚙️ Config. API</span>
+  </div>
+
+  <script src="js/viz_engine.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/env_manager.js"></script>
+  <script src="js/dashboard_manager.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
